@@ -197,38 +197,98 @@ h3{letter-spacing:-0.02em;line-height:1.1}
 .hero-top{display:flex;align-items:center;gap:1rem;margin-bottom:2.2rem}
 .hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.4rem}
 
-/* Hero right panel — double bezel */
-.hero-panel{
+/* Hero media panel (photo + overlay) */
+.hero-media{
   padding:7px;
   background:var(--shell);
   border-radius:var(--r-xl);
   border:1px solid var(--hair);
 }
-.hero-panel-inner{
-  border-radius:var(--r-lg);
+.hero-media-inner{
+  border-radius:var(--r-lg);overflow:hidden;
+  position:relative;aspect-ratio:4/5;
   background:linear-gradient(160deg,var(--ocean) 0%,var(--ocean-deep) 100%);
-  padding:2.25rem;
-  color:#EFF5FA;
-  position:relative;overflow:hidden;
   box-shadow:0 1px 1px rgba(255,255,255,0.1) inset,0 20px 50px -20px rgba(11,72,112,0.45);
 }
-.hero-panel-inner::before{
-  content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,0.12),transparent 70%);
+.hero-media-inner img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.4s var(--ease);
+}
+.hero-media:hover img{transform:scale(1.03)}
+.hero-temp-chip{
+  position:absolute;top:1.2rem;left:1.2rem;z-index:2;
+  display:inline-flex;align-items:baseline;gap:.3rem;
+  padding:.5rem .9rem;border-radius:999px;
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  font-weight:500;letter-spacing:-0.02em;color:var(--ink);
+  box-shadow:0 6px 20px -6px rgba(0,0,0,0.25);
+}
+.hero-temp-chip .v{font-size:1.4rem;font-family:ui-serif,"New York",Georgia,serif;font-weight:400}
+.hero-temp-chip .l{font-size:.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.hero-media-overlay{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:1.6rem 1.75rem 1.75rem;
+  color:#fff;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.25) 40%,rgba(0,0,0,0.8) 100%);
 }
 .panel-label{
   font-size:.7rem;letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(255,255,255,0.55);margin-bottom:1.2rem;
+  color:rgba(255,255,255,0.75);margin-bottom:.9rem;
 }
-.panel-temp{
-  font-size:4.2rem;font-weight:300;letter-spacing:-0.04em;line-height:1;
-  display:flex;align-items:flex-start;gap:.25rem;margin-bottom:.3rem;
+.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.2)}
+.panel-stat .v{font-size:1.4rem;font-weight:600;letter-spacing:-0.03em;line-height:1}
+.panel-stat .l{font-size:.72rem;color:rgba(255,255,255,0.7);margin-top:.3rem;letter-spacing:0.05em}
+
+/* Service card photo */
+.service-media{
+  margin:-2.2rem -2rem 1.8rem;height:260px;
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--ocean) 0%,var(--ocean-deep) 100%);
 }
-.panel-temp sup{font-size:1.6rem;margin-top:.5rem;font-weight:300}
-.panel-caption{color:rgba(255,255,255,0.7);font-size:.95rem;margin-bottom:2rem}
-.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.14)}
-.panel-stat .v{font-size:1.6rem;font-weight:600;letter-spacing:-0.03em;line-height:1}
-.panel-stat .l{font-size:.78rem;color:rgba(255,255,255,0.55);margin-top:.3rem;letter-spacing:0.05em}
+.service-media img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.4s var(--ease);
+}
+.s-1:hover .service-media img{transform:scale(1.05)}
+.service-media::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:50%;
+  background:linear-gradient(180deg,transparent,rgba(11,50,82,0.35));
+}
+
+/* Gallery section */
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.gallery-card{
+  background:var(--shell);border:1px solid var(--hair);
+  border-radius:var(--r-xl);padding:7px;
+  transition:transform .8s var(--ease),border-color .8s var(--ease);
+}
+.gallery-card:hover{transform:translateY(-6px);border-color:var(--hair-strong)}
+.g-media{
+  border-radius:var(--r-lg);overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--ocean) 0%,var(--ocean-deep) 100%);
+}
+.g-media img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.4s var(--ease);
+}
+.gallery-card:hover .g-media img{transform:scale(1.06)}
+.g-1{grid-column:span 7}.g-1 .g-media{aspect-ratio:16/10}
+.g-2{grid-column:span 5}.g-2 .g-media{aspect-ratio:4/5}
+.g-3{grid-column:span 5}.g-3 .g-media{aspect-ratio:4/5}
+.g-4{grid-column:span 7}.g-4 .g-media{aspect-ratio:16/10}
+.g-caption{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.2rem .3rem;
+}
+.g-caption h4{font-size:.98rem;font-weight:600;letter-spacing:-0.01em}
+.g-caption .tag{font-size:.68rem;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase}
+@media (max-width:900px){
+  .gallery-grid{grid-template-columns:1fr}
+  .g-1,.g-2,.g-3,.g-4{grid-column:span 1}
+  .g-1 .g-media,.g-4 .g-media{aspect-ratio:16/10}
+}
 
 .hero-trust{
   display:flex;gap:2.5rem;margin-top:4rem;padding-top:2rem;
@@ -542,6 +602,146 @@ h3{letter-spacing:-0.02em;line-height:1.1}
 .reveal.d2{transition-delay:.16s}
 .reveal.d3{transition-delay:.24s}
 
+/* ===========================================
+   MOBILE-FIRST RESPONSIVE — iPhone/Android
+   =========================================== */
+
+/* Tablette portrait & petits laptops */
+@media (max-width:1024px){
+  .container{padding:0 24px}
+  .section-head{margin-bottom:3rem}
+  .hero-trust{gap:1.5rem}
+}
+
+/* Smartphones larges (414px–768px) */
+@media (max-width:768px){
+  body{font-size:15px}
+  .container{padding:0 18px}
+  .nav-wrap{top:12px}
+  .nav{padding:.4rem .4rem .4rem .9rem;gap:.4rem}
+  .nav-brand{font-size:.88rem}
+  .brand-mark{width:24px;height:24px;font-size:.7rem}
+
+  .hero{padding:104px 0 64px}
+  .hero-grid{gap:2rem}
+  .hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}
+  .hero p.lead{font-size:1rem;margin-top:1.4rem}
+  .hero-top{margin-bottom:1.6rem}
+  .hero-ctas{margin-top:1.8rem;gap:.6rem}
+  .hero-media-inner{aspect-ratio:16/10}
+  .hero-media-overlay{padding:1.2rem 1.3rem 1.3rem}
+  .panel-stat .v{font-size:1.2rem}
+  .panel-stat .l{font-size:.68rem}
+  .hero-trust{margin-top:2.5rem;padding-top:1.4rem;gap:1.2rem}
+  .trust-item{min-width:130px}
+  .trust-item .v{font-size:1.15rem}
+  .trust-item .l{font-size:.78rem}
+
+  .section{padding:64px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:1.2rem;margin-bottom:2.5rem}
+  .section-head h2{font-size:clamp(1.75rem,7vw,2.4rem)}
+  .section-head p{font-size:.95rem}
+
+  .bento-inner{padding:1.6rem}
+  .service-media{margin:-1.6rem -1.6rem 1.4rem;height:200px}
+  .service-num{top:1rem;right:1.2rem;font-size:.7rem}
+  .service-tag{bottom:1.4rem;right:1.4rem}
+  .s-1 .bento-inner h3{font-size:1.5rem}
+
+  .why-item{padding:1.6rem 0}
+  .why-item h3{font-size:1.5rem}
+
+  .g-caption{padding:.9rem 1rem .2rem}
+  .g-caption h4{font-size:.9rem}
+  .g-caption .tag{font-size:.64rem}
+
+  .price-inner{padding:1.8rem 1.6rem}
+  .price-amt .v{font-size:2.6rem}
+  .price-tagline{font-size:1.05rem;margin-bottom:1.6rem}
+  .price-features{margin-bottom:1.6rem}
+  .price-badge{top:1.2rem;right:1.4rem}
+
+  .review-inner{padding:1.6rem;gap:1rem}
+  .r-1 .review-text{font-size:1.05rem}
+
+  .contact-grid{margin-top:2.5rem}
+  .contact-line{padding:1rem 1.1rem}
+  .cl-icon{width:38px;height:38px}
+  .form-inner{padding:1.5rem}
+  .form-inner h3{font-size:1.25rem}
+
+  .fab{bottom:16px;right:16px;width:52px;height:52px;font-size:1.45rem}
+}
+
+/* Smartphones standards (375px–414px) */
+@media (max-width:480px){
+  .container{padding:0 16px}
+  .nav-wrap{top:10px;padding:0 12px;left:0;right:0}
+  .nav{width:100%;max-width:100%;padding:.35rem .35rem .35rem .8rem}
+  .nav-brand span:not(.brand-mark){font-size:.82rem}
+
+  .hero{padding:94px 0 54px}
+  .hero h1{font-size:clamp(2rem,10vw,2.8rem);letter-spacing:-0.03em}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%;justify-content:space-between}
+  .eyebrow{font-size:.65rem;padding:.35rem .75rem}
+
+  .hero-media-inner{aspect-ratio:4/3}
+  .hero-temp-chip{top:.8rem;left:.8rem;padding:.4rem .7rem}
+  .hero-temp-chip .v{font-size:1.1rem}
+
+  .hero-trust{gap:1rem}
+  .trust-item{min-width:calc(50% - .5rem)}
+
+  .section{padding:54px 0}
+  .section-head h2{font-size:clamp(1.6rem,8vw,2.1rem)}
+
+  .bento-inner{padding:1.4rem}
+  .service-media{margin:-1.4rem -1.4rem 1.2rem;height:180px}
+  .bento-inner h3{font-size:1.3rem}
+  .s-1 .bento-inner h3{font-size:1.4rem}
+
+  .price-inner{padding:1.6rem 1.4rem}
+  .price-amt .v{font-size:2.3rem}
+  .price-cta{padding:.75rem .75rem .75rem 1.1rem;font-size:.88rem}
+
+  .review-inner{padding:1.4rem}
+  .review-text{font-size:.95rem}
+  .r-1 .review-text{font-size:1rem}
+
+  .contact-line{gap:.85rem;padding:.9rem 1rem}
+  .cl-icon{width:36px;height:36px;font-size:1rem}
+  .cl-label{font-size:.68rem}
+  .cl-value{font-size:.95rem}
+  .form-inner{padding:1.3rem}
+  .field input,.field textarea{padding:.8rem 1rem}
+
+  .fab{bottom:14px;right:14px;width:48px;height:48px;font-size:1.35rem}
+
+  .footer{padding:2rem 0}
+  .footer-links{gap:1rem;justify-content:center}
+  .footer-legal{font-size:.72rem;line-height:1.6}
+}
+
+/* Safe area iPhone (encoche / home indicator) */
+@supports (padding:env(safe-area-inset-bottom)){
+  .fab{bottom:calc(14px + env(safe-area-inset-bottom))}
+  .nav-wrap{top:calc(10px + env(safe-area-inset-top))}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* Tap targets — accessibilité mobile (min 44px) */
+@media (hover:none) and (pointer:coarse){
+  .btn,.nav-cta,.price-cta,.form-submit,.contact-line,.link,.nav-links a,.footer-links a{min-height:44px}
+  .field input,.field textarea{min-height:44px}
+}
+
+/* Désactive le hover sur tactile (évite les états bloqués) */
+@media (hover:none){
+  .bento-card:hover,.price-card:hover,.gallery-card:hover,.review:hover,.why-card:hover,.service-card:hover{transform:none}
+  .hero-media:hover img,.s-1:hover .service-media img,.gallery-card:hover .g-media img{transform:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
   .reveal{opacity:1;transform:none;filter:none}
@@ -593,16 +793,19 @@ h3{letter-spacing:-0.02em;line-height:1.1}
           </div>
         </div>
 
-        <div class="hero-panel reveal d2" aria-hidden="true">
-          <div class="hero-panel-inner">
-            <div class="panel-label">Consigne idéale · Guadeloupe</div>
-            <div class="panel-temp">24<sup>°C</sup></div>
-            <div class="panel-caption">Le confort, stable et silencieux.</div>
-            <div class="panel-stats">
-              <div class="panel-stat"><div class="v">–30%</div><div class="l">De conso après entretien</div></div>
-              <div class="panel-stat"><div class="v">2×</div><div class="l">Durée de vie prolongée</div></div>
-              <div class="panel-stat"><div class="v">10+</div><div class="l">Années d'expérience</div></div>
-              <div class="panel-stat"><div class="v">4.9★</div><div class="l">Avis clients</div></div>
+        <div class="hero-media reveal d2">
+          <div class="hero-media-inner">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&q=80&auto=format&fit=crop" alt="Intérieur moderne avec climatisation en Guadeloupe" loading="eager" onerror="this.style.display='none'">
+            <div class="hero-temp-chip">
+              <span class="v">24°</span>
+              <span class="l">Confort idéal</span>
+            </div>
+            <div class="hero-media-overlay">
+              <div class="panel-label">Entretien premium · Guadeloupe</div>
+              <div class="panel-stats">
+                <div class="panel-stat"><div class="v">–30%</div><div class="l">De conso après entretien</div></div>
+                <div class="panel-stat"><div class="v">×2</div><div class="l">Durée de vie prolongée</div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -630,8 +833,10 @@ h3{letter-spacing:-0.02em;line-height:1.1}
       <div class="bento">
         <article class="bento-card s-1 reveal">
           <div class="bento-inner">
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1100&q=80&auto=format&fit=crop" alt="Technicien entretenant une unité de climatisation" loading="lazy" onerror="this.style.display='none'">
+            </div>
             <span class="service-num">01 / 03</span>
-            <div class="service-glyph">❄</div>
             <h3>Entretien résidentiel</h3>
             <p>Visite complète pour les particuliers : split, multi-split ou climatiseur réversible. Nettoyage en profondeur de l'unité intérieure et extérieure, désinfection des filtres, vérification du circuit frigorifique et contrôle des performances.</p>
             <ul class="service-features">
@@ -695,6 +900,60 @@ h3{letter-spacing:-0.02em;line-height:1.1}
           <p>Basse-Terre, Grande-Terre, Marie-Galante, les Saintes. Déplacement inclus dans nos forfaits, jamais de surprise sur la facture.</p>
           <a href="#contact" class="link">Réserver un entretien →</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="realisations">
+    <div class="container">
+      <div class="section-head">
+        <div class="left">
+          <span class="eyebrow reveal">— Nos interventions</span>
+          <h2 class="reveal d1">Le travail<br><span class="serif">en images.</span></h2>
+        </div>
+        <p class="reveal d2">Un aperçu de nos interventions récentes chez des particuliers et professionnels de toute la Guadeloupe.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card g-1 reveal">
+          <div class="g-media">
+            <img src="https://images.unsplash.com/photo-1631545806609-cd69b4a6c8e8?w=1100&q=80&auto=format&fit=crop" alt="Entretien d'une unité de climatisation murale" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="g-caption">
+            <h4>Entretien complet — Le Gosier</h4>
+            <span class="tag">Résidentiel</span>
+          </div>
+        </article>
+
+        <article class="gallery-card g-2 reveal d1">
+          <div class="g-media">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&auto=format&fit=crop" alt="Climatisation moderne dans un salon lumineux" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="g-caption">
+            <h4>Salon climatisé — Sainte-Anne</h4>
+            <span class="tag">Contrat annuel</span>
+          </div>
+        </article>
+
+        <article class="gallery-card g-3 reveal d1">
+          <div class="g-media">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&q=80&auto=format&fit=crop" alt="Technicien frigoriste en intervention" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="g-caption">
+            <h4>Visite de maintenance</h4>
+            <span class="tag">Pointe-à-Pitre</span>
+          </div>
+        </article>
+
+        <article class="gallery-card g-4 reveal d2">
+          <div class="g-media">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=80&auto=format&fit=crop" alt="Intérieur moderne équipé d'une climatisation" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="g-caption">
+            <h4>Restaurant climatisé — Les Abymes</h4>
+            <span class="tag">Professionnel</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
